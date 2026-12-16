@@ -1,0 +1,13 @@
+# The Astro project lives in a nested folder, so builds run from there.
+[build]
+  base = "IndieLab_E2_SEO (1)/indie-lab-ecuador"
+  # Install dependencies first so the build works even where Netlify's
+  # automatic install step doesn't run. There is no lockfile, so `npm ci`
+  # can't be used.
+  command = "npm install --no-audit --no-fund && npm run build"
+  # Relative to the base directory.
+  publish = "dist"
+
+[build.environment]
+  # Astro 7 requires Node.js >= 22.23.4.
+  NODE_VERSION = "24"
